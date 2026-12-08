@@ -6,3 +6,4 @@ numpy
 openpyxl
 pillow
 gunicorn
+fpdf2
