@@ -7,3 +7,4 @@ openpyxl
 pillow
 gunicorn
 fpdf2
+joblib
