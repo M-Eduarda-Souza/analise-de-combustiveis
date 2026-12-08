@@ -9,343 +9,284 @@ app_port: 7860
 pinned: false
 ---
 
----
-title: Análise de Combustíveis
-emoji: ⛽
-colorFrom: blue
-colorTo: green
-sdk: gradio
-app_file: app.py
-app_port: 7860
-pinned: false
----
+# Análise de Combustíveis — Forno Nobre
 
-# Análise de Preços de Combustíveis
+## 1. Apresentação do projeto
 
-Projeto desenvolvido para as disciplinas de **Visualização de Dados** e **Aprendizagem de Máquina Supervisionada**, do curso de Ciências de Dados para Negócios da Universidade Federal da Paraíba (UFPB).
+O projeto **Análise de Combustíveis** consiste em uma aplicação analítica desenvolvida em Python e Dash, com o objetivo de auxiliar a gestão da Forno Nobre no acompanhamento dos preços dos combustíveis e no planejamento dos gastos com abastecimento.
 
-A solução foi desenvolvida a partir de uma demanda apresentada pela empresa **Forno Nobre**, com o propósito de apoiar o acompanhamento dos preços de combustíveis, a análise de cenários e o planejamento de abastecimentos.
+A empresa realiza o controle de despesas com combustível por meio de comprovantes apresentados pelos motoristas e planilhas de gastos. Entretanto, não possui um acompanhamento específico da variação dos preços dos combustíveis no mercado.
 
-## 1. Contextualização do projeto
+Diante dessa necessidade, foi desenvolvida uma ferramenta que reúne visualizações, estimativas de preços, simulações de cenários, registros de abastecimento e geração de relatórios.
 
-A Forno Nobre atua na produção e distribuição de alimentos e realiza o acompanhamento das despesas de abastecimento por meio de comprovantes fornecidos pelos motoristas e registros em planilhas. Entretanto, foi identificada a necessidade de um acompanhamento mais específico da variação dos preços dos combustíveis.
+A aplicação permite acompanhar o comportamento dos preços, consultar estimativas produzidas por um modelo de aprendizado de máquina e analisar diferentes possibilidades de gastos.
 
-Inicialmente, foi desenvolvido um protótipo analítico no Power BI. Posteriormente, na Etapa 3 da disciplina de Visualização de Dados, o projeto evoluiu para uma aplicação web interativa desenvolvida em Python, utilizando o framework Dash.
+## 2. Objetivos da aplicação
 
-Essa evolução permitiu organizar as funcionalidades em páginas independentes e incorporar recursos de previsão de preços, simulação de cenários, registro de abastecimentos e geração de relatórios em PDF.
+A ferramenta foi desenvolvida para:
 
-A principal fonte de dados utilizada foi a Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), considerando registros públicos de preços de revenda entre janeiro de 2024 e junho de 2026.
+- Acompanhar a variação dos preços dos combustíveis ao longo do tempo.
+- Comparar preços observados com estimativas do modelo.
+- Consultar estimativas de gastos considerando determinada quantidade de litros.
+- Simular possíveis alterações nos preços dos combustíveis.
+- Registrar abastecimentos e organizar informações por data.
+- Gerar relatórios em PDF para acompanhamento das despesas.
 
-Como a equipe não recebeu a base histórica interna de abastecimentos da empresa, os dados públicos foram utilizados como referência para as análises de mercado. A aplicação permite a inserção manual de registros internos, mas esses registros não representam o histórico real de abastecimentos da filial utilizado no desenvolvimento do estudo.
+A aplicação funciona como ferramenta de apoio à análise e ao planejamento, não substituindo a avaliação do responsável pela tomada de decisão.
 
-## 2. Objetivos e decisão apoiada
+## 3. Dados utilizados
 
-O objetivo geral é desenvolver uma solução analítica que permita acompanhar o comportamento dos preços dos combustíveis e estimar valores de referência para auxiliar o planejamento de abastecimentos.
+A principal fonte de dados utilizada foi a base pública da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), contendo registros de preços de revenda de combustíveis no período de janeiro de 2024 a junho de 2026.
 
-Entre os objetivos específicos estão:
+Como não foi possível obter o histórico interno de abastecimentos e despesas da Forno Nobre, foram utilizados dados públicos para representar o comportamento dos preços no mercado.
 
-- Reunir indicadores e visualizações de preços por combustível, período e localidade.
-- Comparar valores observados com estimativas geradas pelo modelo preditivo.
-- Apoiar a avaliação de cenários alternativos de reajuste e volume planejado.
-- Disponibilizar um calendário para registro e gerenciamento de abastecimentos.
-- Gerar relatórios em PDF com informações consolidadas conforme o período selecionado.
+É importante destacar que os preços apresentados pela aplicação representam referências de mercado e não necessariamente os valores efetivamente pagos pela empresa.
 
-A aplicação busca apoiar decisões relacionadas ao acompanhamento dos preços, à comparação entre localidades, à avaliação de possíveis alterações nos custos e ao controle interno dos abastecimentos.
+Além disso, a aplicação disponibiliza funcionalidades para o registro manual de abastecimentos, permitindo organizar novas informações operacionais.
 
-As informações disponibilizadas são referências para análise e planejamento, não substituindo a avaliação do responsável pela tomada de decisão.
+## 4. Como utilizar a aplicação
 
-## 3. Base de dados
+A aplicação possui um menu lateral que permite acessar suas diferentes funcionalidades. Cada página apresenta informações e recursos específicos, de acordo com a necessidade do usuário.
 
-A principal fonte de dados é a base pública de levantamento de preços de revenda da ANP, com registros compreendidos entre janeiro de 2024 e junho de 2026.
+### 4.1. Análise Geral
 
-Os dados permitem analisar o comportamento dos preços de diferentes combustíveis em diversas regiões, estados e municípios brasileiros.
+A página **Análise Geral** apresenta uma visão abrangente do comportamento dos preços dos combustíveis.
 
-**Fonte:** [ANP – Levantamento de Preços de Combustíveis](https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis).
+Para utilizar essa página:
 
-As orientações para localizar os arquivos utilizados no projeto também estão disponíveis em:
+1. Acesse a opção **Análise Geral** no menu lateral.
+2. Utilize os filtros disponíveis para selecionar o período, o ano, o mês, o estado e os combustíveis desejados.
+3. Observe os indicadores apresentados na parte superior da página.
+4. Consulte os gráficos para comparar os preços observados e as estimativas do modelo.
+5. Analise o ranking de municípios para identificar diferenças entre os preços registrados nas localidades.
 
-`dados_usados/onde_encontrar.txt`
+Essa página permite acompanhar o comportamento geral do mercado e identificar quais combustíveis e localidades apresentam maiores valores médios.
 
-### 3.1 Limitações da fonte
+### 4.2. Previsão
 
-Os dados públicos da ANP não representam necessariamente os valores efetivamente pagos pela Forno Nobre.
+A página **Previsão** permite consultar estimativas de preços produzidas pelo modelo de aprendizado de máquina e calcular gastos considerando uma quantidade planejada de combustível.
 
-A equipe não recebeu os registros históricos internos da filial. Dessa forma, informações como consumo real dos veículos, rotas utilizadas e despesas históricas de abastecimento não foram incorporadas à base analítica.
+Para utilizar essa funcionalidade:
 
-O calendário da aplicação permite que a empresa registre seus próprios abastecimentos futuramente, possibilitando a formação de um histórico interno.
+1. Acesse a opção **Previsão** no menu lateral.
+2. Selecione o período de análise.
+3. Escolha o combustível e a localização desejada, utilizando os filtros de estado e município.
+4. Informe a quantidade de litros planejada para o abastecimento.
+5. Consulte os indicadores e gráficos apresentados.
 
-## 4. Auditoria e preparação dos dados
+A página apresenta informações como preço médio observado, preço médio estimado, gasto estimado e variação média prevista.
 
-Antes do desenvolvimento do modelo, foi realizada uma auditoria para avaliar a qualidade e a consistência da base.
+Também é possível comparar os resultados por combustível e município, permitindo observar diferentes possibilidades de abastecimento.
 
-A base inicial apresentava 2.134.685 registros. Após os procedimentos de auditoria e tratamento, foram mantidos 2.125.555 registros, totalizando 9.130 remoções.
+Os valores apresentados são estimativas e devem ser interpretados como referências para o planejamento, não como garantia dos preços futuros.
 
-As remoções foram distribuídas da seguinte forma:
+### 4.3. Calendário de Abastecimentos
 
-- 9.129 registros duplicados;
-- 1 registro com inconsistência relacionada à data ou ao preço.
+A funcionalidade **Calendário** permite registrar e acompanhar os abastecimentos realizados.
 
-Também foram identificadas variáveis com elevada quantidade de valores ausentes, como Valor de Compra e Complemento.
+Para registrar um abastecimento:
 
-Após a auditoria, foram organizadas as variáveis necessárias para as etapas de análise e modelagem.
+1. Acesse a opção **Calendário**, dentro da seção de análises.
+2. Selecione a data desejada no calendário.
+3. Acesse a área de gerenciamento dos abastecimentos daquele dia.
+4. Preencha os campos solicitados:
+   - Data do abastecimento;
+   - Combustível utilizado;
+   - Responsável pelo abastecimento;
+   - Quantidade de litros;
+   - Valor gasto.
+5. Confirme o registro para adicionar as informações.
 
-## 5. Modelo de Machine Learning
+É possível inserir mais de um abastecimento na mesma data, permitindo organizar diferentes registros.
 
-O projeto integra um modelo de **Árvore de Decisão para Regressão (DecisionTreeRegressor)**, desenvolvido com Scikit-learn.
+Os abastecimentos cadastrados também podem ser consultados posteriormente. Caso seja necessário corrigir alguma informação, o registro deverá ser excluído e cadastrado novamente, pois a funcionalidade permite a exclusão, mas não a edição direta dos registros.
 
-O objetivo do modelo é estimar o preço de venda dos combustíveis a partir das características disponíveis nos registros.
+### 4.4. Geração de relatórios em PDF
 
-### 5.1 Variável-alvo
+A aplicação permite gerar relatórios em PDF a partir dos registros de abastecimento cadastrados.
 
-A variável utilizada como alvo da regressão é:
+Para gerar um relatório:
 
-- `valor_de_venda`: preço de venda do combustível.
+1. Acesse a funcionalidade de relatórios disponível na área de gerenciamento dos abastecimentos.
+2. Escolha o período que deseja analisar.
+3. Solicite a geração do documento.
+4. Consulte o arquivo PDF gerado.
 
-### 5.2 Variáveis de entrada
+Os relatórios reúnem informações como:
 
-Foram utilizadas as seguintes variáveis:
-
-- `regiao_sigla`: região;
-- `estado_sigla`: estado;
-- `produto`: produto comercializado;
-- `bandeira`: bandeira do posto;
-- `tipo_bandeira`: classificação da bandeira;
-- `ano_coleta`: ano da coleta;
-- `mes_coleta`: mês da coleta.
-
-### 5.3 Preparação e configuração
-
-Para o processamento das variáveis, foram utilizados Pipeline e ColumnTransformer, incluindo:
-
-- Tratamento de valores ausentes;
-- Padronização das variáveis numéricas;
-- Transformação das variáveis categóricas.
-
-A Árvore de Decisão foi configurada com profundidade máxima igual a 10 e `random_state=42`.
-
-### 5.4 Divisão temporal dos dados
-
-Foi realizada uma divisão temporal para separar os conjuntos de treinamento, validação e teste, respeitando a ordem cronológica dos registros.
-
-| Conjunto | Período |
-|---|---|
-| Treinamento | 01/01/2024 a 01/10/2025 |
-| Validação | 02/10/2025 a 16/02/2026 |
-| Teste | 17/02/2026 a 30/06/2026 |
-
-A divisão considerou aproximadamente 70% dos dados para treinamento, 15% para validação e 15% para teste.
-
-Também foi utilizada validação cruzada temporal com cinco divisões, por meio do `TimeSeriesSplit`.
-
-### 5.5 Comparação com baselines
-
-Para avaliar o desempenho do modelo, foram utilizadas duas abordagens de referência:
-
-- **Baseline trivial:** utiliza a média dos preços do conjunto de treinamento como previsão.
-- **Baseline operacional:** utiliza a mediana histórica dos preços agrupada por estado e produto.
-
-O baseline operacional foi proposto pela equipe como referência comparativa, não representando um método previamente utilizado pela empresa.
-
-### 5.6 Resultados do modelo
-
-As métricas utilizadas para avaliação foram o Erro Absoluto Médio (MAE) e a Raiz do Erro Quadrático Médio (RMSE).
-
-Resultados obtidos no conjunto de teste:
-
-| Modelo | MAE | RMSE |
-|---|---:|---:|
-| Baseline trivial | 1,1393 | 1,2593 |
-| Baseline operacional | 0,7124 | 0,8582 |
-| Árvore de Decisão | 0,5507 | 0,6993 |
-
-A Árvore de Decisão apresentou os menores erros entre as três abordagens avaliadas.
-
-Em comparação com o baseline operacional, houve redução de aproximadamente 22,7% no MAE. Em relação ao baseline trivial, a redução foi de aproximadamente 51,7%.
-
-Na validação cruzada temporal, foi obtido MAE médio de 0,2866, com desvio-padrão de 0,0638.
-
-Entretanto, o erro no conjunto de teste foi superior ao observado durante a validação cruzada, indicando dificuldades do modelo para estimar preços em determinados períodos.
-
-### 5.7 Análise dos erros e limitações
-
-A análise dos resíduos apresentou os seguintes resultados:
-
-| Indicador | Resultado |
-|---|---:|
-| Média dos resíduos | 0,4502 |
-| Mediana dos resíduos | 0,4099 |
-| Desvio-padrão | 0,5351 |
-| Maior erro absoluto | 3,7099 |
-
-Foi identificada uma tendência de subestimação dos preços em parte dos registros do conjunto de teste.
-
-Um dos maiores erros ocorreu em um registro cujo preço real era de R$ 9,99, enquanto o modelo estimou aproximadamente R$ 6,28.
-
-Apesar de superar os baselines, o modelo apresenta limitações e suas estimativas devem ser interpretadas como referências complementares.
-
-Além disso, o modelo não considera diretamente informações específicas da filial, como consumo dos veículos, rotas e despesas reais de abastecimento. Também não realiza uma previsão específica dos preços para a semana seguinte.
-
-## 6. Aplicação web e funcionalidades
-
-A aplicação foi desenvolvida em Python, utilizando o framework Dash para a construção da interface interativa.
-
-Sua estrutura foi organizada em páginas funcionais acessadas por uma barra lateral de navegação.
-
-### 6.1 Análise Geral
-
-<Descrição da página>
-
-Apresenta uma visão consolidada do comportamento dos preços dos combustíveis, permitindo analisar indicadores e comparar resultados conforme os filtros selecionados.
-
-Principais funcionalidades:
-
-- Indicadores de preços médios;
-- Comparação de preços por combustível;
-- Comparação entre preço observado e estimativa;
-- Ranking de municípios com menores preços médios;
-- Painel textual dinâmico com destaques dos resultados.
-
-Filtros disponíveis: mês/ano, estado, período do mês e combustíveis.
-
-### 6.2 Previsão
-
-Permite consultar estimativas de preços geradas pelo modelo e comparar os valores previstos com os observados.
-
-Principais funcionalidades:
-
-- Indicador de preço médio observado;
-- Indicador de preço médio previsto;
-- Projeção de gasto;
-- Variação média prevista;
-- Comparação entre valores observados e estimados;
-- Consulta de alternativas por município e combustível.
-
-O usuário pode informar a quantidade de litros planejada para visualizar uma projeção de gasto baseada nos preços previstos médios das localidades selecionadas.
-
-Filtros disponíveis: período, mês/ano, combustível, estado, município e quantidade de litros planejada.
-
-Os municípios apresentados representam alternativas de abastecimento e não devem ser interpretados como parcelas que precisam ser somadas entre si.
-
-### 6.3 Calendário de abastecimentos
-
-A área Análises disponibiliza um calendário para registro e gerenciamento dos abastecimentos.
-
-O usuário seleciona uma data no calendário e acessa uma tela de gerenciamento, na qual pode cadastrar novos abastecimentos e consultar os registros já existentes.
-
-Informações registradas:
-
-- Data do abastecimento;
-- Tipo de combustível;
-- Responsável;
-- Valor pago;
-- Quantidade de litros.
-
-É possível cadastrar múltiplos abastecimentos ao longo do tempo e excluir registros existentes.
-
-Atualmente, a funcionalidade permite exclusão, mas não edição dos registros. Caso seja identificada alguma informação incorreta, é necessário excluir o registro e cadastrá-lo novamente.
-
-### 6.4 Geração de relatórios em PDF
-
-A aplicação permite gerar relatórios sob demanda a partir dos abastecimentos cadastrados.
-
-O gestor pode selecionar um período diário, semanal ou mensal e solicitar a geração do documento.
-
-Os relatórios apresentam:
-
-- Total gasto;
+- Total gasto no período;
 - Volume total abastecido;
 - Custo médio por litro;
-- Comparação com período equivalente do mês anterior;
-- Consumo e custo por tipo de combustível;
-- Detalhamento dos abastecimentos, incluindo combustível, responsável, data, custo e quantidade de litros.
+- Comparação com o período equivalente do mês anterior;
+- Consumo e despesas por tipo de combustível;
+- Detalhamento dos abastecimentos registrados.
 
-Os relatórios não são gerados automaticamente a cada cadastro. O usuário pode solicitar a consolidação sempre que necessário.
+Essa funcionalidade facilita o acompanhamento das despesas e a organização das informações financeiras relacionadas ao abastecimento.
 
-### 6.5 Simulação de cenários
+### 4.5. Simulação de Cenários
 
-A página Simulação permite avaliar o impacto de possíveis reajustes nos preços dos combustíveis sobre os custos projetados.
+A página **Simulação** permite avaliar como possíveis alterações nos preços dos combustíveis poderiam afetar os gastos com abastecimento.
 
-O usuário pode definir:
+Para utilizar a ferramenta:
 
-- Horizonte em dias;
-- Estado;
-- Combustíveis;
-- Quantidade de litros;
-- Percentual de reajuste.
+1. Acesse a opção **Simulação** no menu lateral, dentro da seção de análises.
+2. Escolha o horizonte de dias que deseja considerar.
+3. Selecione o estado e os combustíveis que serão analisados.
+4. Informe a quantidade de litros planejada.
+5. Utilize o controle de percentual para definir o reajuste que deseja simular.
+6. Observe os resultados apresentados na tela.
 
-A interface também disponibiliza cenários rápidos:
+A aplicação também disponibiliza cenários rápidos de comparação:
 
-| Cenário | Reajuste | Interpretação |
-|---|---:|---|
-| Base | 0% | Mantém os preços de referência. |
-| Alternativo 1 | +10% | Simula aumento nos preços. |
-| Alternativo 2 | -10% | Simula redução nos preços. |
+- **Cenário-base:** sem alteração nos preços (0%).
+- **Cenário de aumento:** reajuste positivo de 10%.
+- **Cenário de redução:** reajuste negativo de 10%.
 
-Entre os resultados apresentados estão o custo projetado, a evolução semanal dos preços por combustível e a estimativa de custo por município.
+Os resultados apresentam o custo projetado, a evolução semanal dos preços por combustível e estimativas de gastos por município.
 
-A simulação representa uma análise de sensibilidade. Os percentuais são hipóteses definidas pelo usuário, não previsões de que os reajustes necessariamente ocorrerão.
+A simulação permite comparar diferentes hipóteses e compreender como mudanças nos preços podem influenciar o planejamento financeiro.
 
-### 6.6 Metodologia e Limitações
+É importante destacar que os percentuais representam cenários hipotéticos, não previsões de que os reajustes realmente acontecerão.
 
-A aplicação também disponibiliza uma página destinada à apresentação das fontes utilizadas, definições dos indicadores, metodologia e limitações das análises e estimativas.
+### 4.6. Metodologia e Limitações
 
-Essa área auxilia na interpretação dos resultados e na compreensão das restrições dos dados e do modelo.
+A página **Metodologia e Limitações** apresenta informações sobre as fontes de dados, os indicadores utilizados, o funcionamento do modelo e as principais limitações da aplicação.
 
-## 7. Indicadores e interpretação dos resultados
+É recomendável consultar essa seção para compreender a origem dos resultados e interpretar corretamente as informações apresentadas.
 
-A aplicação apresenta indicadores que auxiliam a análise dos preços e a avaliação dos cenários.
+## 5. Entendendo os indicadores
 
-| Indicador | Definição |
+Para facilitar a interpretação dos resultados, os principais indicadores utilizados na aplicação são:
+
+| Indicador | Significado |
 |---|---|
-| Preço médio observado | Média dos valores de venda no conjunto de dados correspondente aos filtros selecionados. |
-| Preço previsto | Estimativa gerada pelo modelo para as características e a data selecionadas. |
-| Gasto estimado | Combinação entre o preço estimado e a quantidade de litros informada. |
-| Custo projetado | Valor calculado após a aplicação do percentual de reajuste e dos parâmetros da simulação. |
+| Preço médio observado | Média dos preços de venda registrados na base selecionada. |
+| Preço estimado | Valor calculado pelo modelo de aprendizado de máquina a partir das características e do período analisado. |
+| Gasto estimado | Resultado da multiplicação do preço estimado pela quantidade de litros informada. |
+| Custo projetado | Valor calculado a partir dos parâmetros definidos em uma simulação de cenário. |
 
-A interpretação dos indicadores depende dos filtros selecionados, da cobertura da base pública e das características do modelo.
+Os resultados variam conforme os filtros e parâmetros selecionados pelo usuário.
 
-Os valores previstos e simulados não representam garantias de preços futuros ou valores efetivamente pagos pela empresa.
+## 6. Textos e interpretações dinâmicas
 
-## 8. Narrativa visual e experiência de uso
+Além dos indicadores e gráficos, a aplicação apresenta textos que se modificam conforme as seleções realizadas pelo usuário.
 
-A organização visual da aplicação busca facilitar a navegação e a compreensão dos resultados.
+Esses textos têm três objetivos principais:
 
-As informações são distribuídas entre indicadores numéricos, gráficos comparativos, tabelas e textos dinâmicos.
+- **Descrever:** apresentar o recorte de dados selecionado, indicando os filtros utilizados.
+- **Destacar:** identificar informações relevantes, como combustíveis com maiores preços médios ou variações observadas.
+- **Orientar:** apresentar interpretações e possibilidades de atenção com base nos resultados encontrados.
 
-Os indicadores apresentam uma síntese dos resultados, enquanto os gráficos permitem observar diferenças entre combustíveis, períodos e localidades. As tabelas complementam a análise com informações específicas.
+Dessa forma, o usuário consegue compreender melhor as informações apresentadas sem depender exclusivamente da interpretação dos gráficos.
 
-A aplicação também utiliza textos dinâmicos que se modificam conforme os filtros selecionados, destacando informações relevantes, como o combustível com maior preço médio e o comportamento dos preços no recorte analisado.
+As interpretações devem ser consideradas dentro das limitações dos dados disponíveis e não representam recomendações automáticas de compra ou abastecimento.
 
-### 8.1 Comportamento dos filtros
+## 7. Modelo de aprendizado de máquina
 
-Os filtros são independentes por página. Ao navegar para outra rota, as seleções anteriores não são preservadas, sendo necessário definir novamente o recorte desejado.
+A aplicação utiliza um modelo de regressão baseado no algoritmo **Decision Tree Regressor**, empregado para estimar os preços dos combustíveis.
 
-Dentro de uma mesma página, é possível selecionar múltiplos valores, como diferentes combustíveis, estados e municípios. Os filtros são aplicados simultaneamente, mantendo a discriminação dos resultados por categoria.
+O desenvolvimento do modelo considerou uma separação temporal dos dados, respeitando a ordem cronológica dos registros e evitando a utilização de informações futuras no treinamento.
 
-## 9. Teste de aceitação e melhorias
+O desempenho do modelo foi avaliado por meio das métricas:
 
-Foi realizada uma avaliação qualitativa com um usuário externo à Forno Nobre, com experiência no uso de dashboards e familiaridade limitada com a aplicação.
+| Métrica | Resultado |
+|---|---:|
+| MAE | 0,5507 |
+| RMSE | 0,6993 |
 
-O objetivo foi verificar a clareza da navegação, a compreensão dos gráficos e a facilidade de interação com filtros e campos.
+O modelo apresentou desempenho superior aos modelos de referência avaliados durante o desenvolvimento.
 
-Durante a avaliação, foram identificadas dificuldades relacionadas a:
+Entretanto, as estimativas possuem limitações e podem apresentar diferenças em relação aos preços efetivamente observados. Por isso, devem ser utilizadas como apoio à análise, e não como valores garantidos.
 
-- Organização das abas;
-- Dependência entre as áreas de previsão e simulação;
-- Apresentação das datas;
-- Legibilidade de alguns gráficos;
-- Digitação em campos numéricos;
-- Outros problemas de funcionamento.
+## 8. Limitações da aplicação
 
-A equipe realizou ajustes na navegação, separou melhor as funcionalidades, reformulou visualizações e corrigiu problemas nos campos de entrada.
+Algumas limitações devem ser consideradas durante a utilização:
 
-Após as alterações, o participante realizou uma nova avaliação e informou que as dificuldades apontadas haviam sido resolvidas.
+- Os dados públicos da ANP não representam necessariamente os preços efetivamente pagos pela Forno Nobre.
+- A aplicação não possui acesso ao histórico completo de abastecimentos da empresa.
+- As previsões podem apresentar diferenças em relação aos preços reais.
+- As simulações representam hipóteses definidas pelo usuário, não previsões de reajustes.
+- As comparações entre municípios representam alternativas de localização, não a soma de abastecimentos realizados.
+- Os registros inseridos manualmente dependem do preenchimento correto das informações.
 
-O teste representa uma avaliação qualitativa da interface, não equivalendo à validação direta pelo gestor da Forno Nobre.
+Assim, a aplicação deve ser utilizada como instrumento complementar de acompanhamento e planejamento.
 
-## 10. Estrutura do repositório
+## 9. Tecnologias utilizadas
 
-A organização geral dos principais diretórios e arquivos utilizados no projeto é apresentada a seguir:
+O desenvolvimento da aplicação envolveu as seguintes tecnologias:
+
+| Tecnologia | Utilização |
+|---|---|
+| Python | Linguagem principal do projeto. |
+| Pandas | Manipulação e tratamento dos dados. |
+| NumPy | Operações e cálculos numéricos. |
+| Scikit-learn | Desenvolvimento e avaliação do modelo de aprendizado de máquina. |
+| Dash | Construção da aplicação interativa. |
+| Plotly | Desenvolvimento dos gráficos e visualizações. |
+| SQLite | Armazenamento e consulta de dados, conforme a estrutura da aplicação. |
+| PyArrow | Manipulação de arquivos Parquet. |
+| Joblib | Persistência de objetos do modelo. |
+| Gradio | Integração utilizada na disponibilização da aplicação. |
+
+## 10. Como executar a aplicação localmente
+
+Para executar o projeto em um computador, é necessário ter o Python instalado.
+
+### Passo 1 — Clonar o repositório
+
+```bash
+git clone https://github.com/M-Eduarda-Souza/analise-de-combustiveis.git
+```
+
+### Passo 2 — Acessar a pasta do projeto
+
+```bash
+cd analise-de-combustiveis
+```
+
+### Passo 3 — Criar um ambiente virtual
+
+```bash
+python -m venv .venv
+```
+
+### Passo 4 — Ativar o ambiente virtual
+
+No Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+No Linux ou macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### Passo 5 — Instalar as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### Passo 6 — Executar a aplicação Dash
+
+```bash
+python app/app.py
+```
+
+Após iniciar a aplicação, acesse o endereço local:
+
+```text
+http://127.0.0.1:8050
+```
+
+**Observação:** a execução depende da disponibilidade dos arquivos de dados e artefatos necessários, conforme a organização do repositório.
+
+## 11. Estrutura do projeto
+
+O repositório está organizado para separar os componentes da aplicação, os dados utilizados e os artefatos relacionados ao modelo.
 
 ```text
 analise-de-combustiveis/
@@ -359,7 +300,6 @@ analise-de-combustiveis/
 │   ├── core/
 │   │   └── database.py
 │   └── pages/
-│       └── [páginas da aplicação]
 │
 ├── dados/
 │   └── processado/
@@ -375,147 +315,13 @@ analise-de-combustiveis/
     └── selecao_por_nivel_2026.csv
 ```
 
-A estrutura acima destaca os principais componentes identificados no código. Outros arquivos e diretórios auxiliares podem estar presentes no repositório.
+## 12. Integrantes
 
-O arquivo `app.py`, localizado na raiz, realiza a inicialização do ambiente Gradio e encaminha as requisições para a aplicação Dash.
+- Maria Eduarda Costa Pereira de Souza
+- Letícia Sousa Moreira
 
-O arquivo `app/app.py` contém a configuração principal da aplicação, enquanto `app/core/database.py` é responsável pela inicialização e organização do banco de dados utilizado pelas funcionalidades do sistema.
+## 13. Considerações finais
 
-Os arquivos de dados processados e artefatos do modelo são utilizados como fontes para alimentar as visualizações e estimativas.
+A aplicação Análise de Combustíveis representa a evolução do projeto desenvolvido para a Forno Nobre, passando de um protótipo de visualização de dados para uma ferramenta interativa que reúne acompanhamento de preços, estimativas, simulações e controle de abastecimentos.
 
-## 11. Instalação e execução
-
-### 11.1 Requisitos
-
-Para executar a aplicação localmente, é necessário possuir:
-
-- Python instalado;
-- Git;
-- Dependências do projeto;
-- Arquivos de dados processados necessários para inicialização da aplicação.
-
-### 11.2 Clonagem do repositório
-
-No terminal, execute:
-
-```bash
-git clone https://github.com/M-Eduarda-Souza/analise-de-combustiveis.git
-```
-
-Entre na pasta do projeto:
-
-```bash
-cd analise-de-combustiveis
-```
-
-### 11.3 Instalação das dependências
-
-Crie e ative um ambiente virtual:
-
-```bash
-python -m venv .venv
-```
-
-No Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-No Linux ou macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Instale as dependências:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 11.4 Disponibilização dos dados
-
-Antes de iniciar a aplicação, verifique se os arquivos necessários estão disponíveis nos diretórios esperados pelo código.
-
-Entre os principais arquivos utilizados estão:
-
-- `dados/processado/anp_versao_final_consolidado.parquet`;
-- `artefatos_modelo/previsoes_teste_2026.csv`.
-
-As orientações para localizar os dados originais estão em `dados_usados/onde_encontrar.txt`.
-
-O banco SQLite `anp_dashboard.db` é inicializado pelo próprio sistema, utilizando os arquivos de dados disponíveis.
-
-### 11.5 Inicialização da aplicação Dash
-
-Com as dependências e os arquivos de dados disponíveis, execute na raiz do projeto:
-
-```bash
-python app/app.py
-```
-
-A aplicação será disponibilizada localmente na porta 8050.
-
-Acesse pelo navegador:
-
-```text
-http://127.0.0.1:8050
-```
-
-**Observação:** a inicialização local da aplicação Dash é diferente da inicialização pelo arquivo `app.py` da raiz, utilizado como ponto de entrada do ambiente de publicação com Gradio.
-
-## 12. Tecnologias utilizadas
-
-As principais ferramentas e bibliotecas utilizadas no desenvolvimento foram:
-
-| Tecnologia | Aplicação no projeto |
-|---|---|
-| Python | Linguagem principal. |
-| Pandas | Manipulação e tratamento dos dados. |
-| NumPy | Operações numéricas. |
-| Scikit-learn | Desenvolvimento e avaliação do modelo de Machine Learning. |
-| Dash | Desenvolvimento da aplicação web interativa. |
-| Plotly | Construção de gráficos e visualizações. |
-| SQLite | Armazenamento dos registros e informações da aplicação. |
-| PyArrow | Leitura e manipulação de arquivos Parquet. |
-| Joblib | Suporte à manipulação de artefatos de modelos. |
-| FPDF2 | Geração de relatórios em PDF. |
-| Gradio | Interface de inicialização e publicação da aplicação. |
-| FastAPI / Uvicorn / HTTPX | Suporte à integração e ao encaminhamento das requisições no ambiente de publicação. |
-
-## 13. Contribuições dos integrantes
-
-O projeto foi desenvolvido em equipe, envolvendo atividades de análise de dados, modelagem preditiva, desenvolvimento da aplicação, construção de visualizações, testes e documentação.
-
-**Integrantes e respectivas contribuições:**
-
-| Integrante | Contribuição |
-|---|---|
-| [Nome do integrante 1] | [Descrever atividades realizadas.] |
-| [Nome do integrante 2] | [Descrever atividades realizadas.] |
-| [Nome do integrante 3] | [Descrever atividades realizadas.] |
-| [Nome do integrante 4] | [Descrever atividades realizadas.] |
-
-As contribuições devem representar as atividades efetivamente realizadas por cada integrante, considerando também o histórico de desenvolvimento e os registros de commits do repositório.
-
-## 14. Considerações finais
-
-O projeto representa uma evolução de um protótipo analítico para uma aplicação web interativa, reunindo recursos de visualização de dados, modelagem preditiva, simulação de cenários e controle interno de abastecimentos.
-
-A solução permite acompanhar o comportamento dos preços de combustíveis a partir de dados públicos da ANP, consultar estimativas geradas por um modelo de regressão e avaliar hipóteses de alteração nos custos.
-
-Além disso, o calendário e a geração de relatórios oferecem uma estrutura para o registro futuro dos abastecimentos da empresa.
-
-Apesar dos resultados positivos na comparação com os baselines, o modelo apresenta limitações relacionadas à capacidade de generalização e à ausência de informações históricas específicas da Forno Nobre.
-
-Dessa forma, a aplicação deve ser compreendida como uma ferramenta de apoio à análise e ao planejamento, cuja utilidade poderá ser ampliada com a incorporação consistente dos dados internos da empresa.
-
-## 15. Referências
-
-- AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Levantamento de preços de combustíveis. Disponível em: https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis.
-- DOCUMENTAÇÃO OFICIAL DO PYTHON. https://docs.python.org/3/
-- DOCUMENTAÇÃO OFICIAL DO DASH. https://dash.plotly.com/
-- DOCUMENTAÇÃO OFICIAL DO SCIKIT-LEARN. https://scikit-learn.org/stable/
-- DOCUMENTAÇÃO OFICIAL DO PLOTLY. https://plotly.com/python/
-
+A proposta é facilitar o acesso às informações e contribuir para um planejamento financeiro mais organizado, oferecendo recursos que auxiliam na análise dos preços e no acompanhamento das despesas relacionadas aos combustíveis.
