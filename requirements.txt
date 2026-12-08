@@ -8,5 +8,4 @@ pillow
 gunicorn
 fpdf2
 joblib
-scikit-learn>=1.9.1
-spaces
+scikit-learn
