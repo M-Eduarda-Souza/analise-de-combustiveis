@@ -1,0 +1,1 @@
+web: gunicorn --chdir app app:server --timeout 120

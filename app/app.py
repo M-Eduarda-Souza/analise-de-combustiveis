@@ -47,6 +47,7 @@ app.index_string = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     {%metas%}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{%title%}</title>
     {%favicon%}
     {%css%}
@@ -72,16 +73,20 @@ app.index_string = """<!DOCTYPE html>
             font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
 
+        html,
         body {
             background-color: var(--bg-canvas);
             color: var(--okabe-black);
             font-size: 14px;
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         .app-shell {
             display: flex;
             min-height: 100vh;
             width: 100%;
+            max-width: 100vw;
         }
 
         .sidebar {
@@ -284,6 +289,7 @@ app.index_string = """<!DOCTYPE html>
 
         .main-area {
             flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -307,6 +313,7 @@ app.index_string = """<!DOCTYPE html>
             padding: 15px 18px;
             box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
             border: 1px solid #E4E9F0;
+            min-width: 0;
         }
 
         .insight-banner {
@@ -319,6 +326,7 @@ app.index_string = """<!DOCTYPE html>
             display: flex;
             align-items: flex-start;
             gap: 14px;
+            min-width: 0;
         }
 
         .insight-tag-box {
@@ -373,6 +381,7 @@ app.index_string = """<!DOCTYPE html>
             display: flex;
             flex-direction: column;
             gap: 16px;
+            min-width: 0;
         }
 
         .filters-row {
@@ -513,6 +522,7 @@ app.index_string = """<!DOCTYPE html>
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            min-width: 0;
         }
 
         .kpi-card-green {
@@ -605,6 +615,8 @@ app.index_string = """<!DOCTYPE html>
         .styled-table-wrapper {
             max-height: 255px;
             overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             border-radius: 6px;
         }
 
@@ -770,6 +782,113 @@ app.index_string = """<!DOCTYPE html>
             }
         }
 
+        @media (max-width: 768px) {
+            .app-shell {
+                flex-direction: column;
+            }
+
+            .sidebar,
+            .sidebar.collapsed {
+                width: 100%;
+                min-width: 100%;
+                padding: 12px 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            }
+
+            .sidebar.collapsed .sidebar-title-text,
+            .sidebar.collapsed .nav-label,
+            .sidebar.collapsed .sidebar-footer-text,
+            .sidebar.collapsed .nav-sub-list {
+                display: inline !important;
+            }
+
+            .sidebar.collapsed .nav-sub-list {
+                display: flex !important;
+            }
+
+            .sidebar.collapsed .sidebar-header {
+                justify-content: space-between;
+                padding: 0 8px 12px 8px;
+            }
+
+            .sidebar.collapsed .nav-item,
+            .sidebar.collapsed .nav-btn-toggle {
+                justify-content: flex-start;
+                padding: 11px 14px;
+            }
+
+            .sidebar-header {
+                padding: 0 8px 12px 8px;
+                font-size: 17px;
+            }
+
+            .nav-list {
+                padding-left: 0;
+                gap: 5px;
+            }
+
+            .sidebar.collapsed .nav-list {
+                padding-left: 0;
+            }
+
+            .nav-item,
+            .nav-btn-toggle {
+                padding: 11px 14px;
+                font-size: 14px;
+                border-radius: 10px;
+            }
+
+            .nav-sub-item {
+                border-radius: 8px;
+            }
+
+            .sidebar-footer {
+                margin-top: 10px;
+                padding: 10px 8px 2px 8px;
+            }
+
+            .main-area {
+                padding: 10px 10px 14px 10px;
+            }
+
+            .card,
+            .insight-banner,
+            .kpi-card {
+                padding: 12px 13px;
+                border-radius: 12px;
+            }
+
+            .insight-banner {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .insight-headline {
+                font-size: 15.5px;
+            }
+
+            .kpi-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .kpi-value {
+                font-size: 22px;
+                white-space: normal;
+            }
+
+            .card-title {
+                font-size: 14px;
+                flex-wrap: wrap;
+            }
+
+            .page-footer {
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+                font-size: 12px;
+            }
+        }
     </style>
 </head>
 <body>
