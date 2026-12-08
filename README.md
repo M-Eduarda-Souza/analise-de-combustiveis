@@ -1,3 +1,14 @@
+---
+title: Análise de Combustíveis
+emoji: ⛽
+colorFrom: blue
+colorTo: green
+sdk: gradio
+app_file: app.py
+app_port: 7860
+pinned: false
+---
+
 ANÁLISE DE PREÇOS DE COMBUSTÍVEIS
 
 Projeto desenvolvido para as disciplinas de Visualização de Dados e Aprendizado de Máquina Supervisionado, do curso de Ciência de Dados para Negócios da Universidade Federal da Paraíba (UFPB).
