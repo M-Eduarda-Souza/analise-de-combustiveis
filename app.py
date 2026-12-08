@@ -7,6 +7,7 @@ from pathlib import Path
 import gradio as gr
 import httpx
 import spaces
+import uvicorn
 from fastapi import Request
 from fastapi.responses import Response
 
@@ -36,16 +37,24 @@ for _ in range(30):
             break
     time.sleep(0.5)
 
-with gr.Blocks() as demo:
-    gr.Markdown("Análise de Combustíveis")
-
-client = httpx.AsyncClient(base_url="http://127.0.0.1:8050", timeout=120.0)
+_client: httpx.AsyncClient | None = None
 
 
-@demo.app.middleware("http")
+def get_client() -> httpx.AsyncClient:
+    global _client
+    if _client is None:
+        _client = httpx.AsyncClient(base_url="http://127.0.0.1:8050", timeout=120.0)
+    return _client
+
+
 async def rotear_para_dash(request: Request, call_next):
     caminho = request.url.path
-    if caminho.startswith("/gradio_api") or caminho.startswith("/startup-events") or caminho == "/info":
+    if (
+        caminho.startswith("/gradio_api")
+        or caminho.startswith("/startup-events")
+        or caminho.startswith("/queue")
+        or caminho in {"/info", "/heartbeat"}
+    ):
         return await call_next(request)
 
     url = caminho
@@ -53,12 +62,13 @@ async def rotear_para_dash(request: Request, call_next):
         url = f"{url}?{request.url.query}"
 
     headers = {
-        k: v for k, v in request.headers.items()
+        k: v
+        for k, v in request.headers.items()
         if k.lower() not in {"host", "content-length"}
     }
     body = await request.body()
 
-    resp = await client.request(
+    resp = await get_client().request(
         method=request.method,
         url=url,
         headers=headers,
@@ -67,7 +77,8 @@ async def rotear_para_dash(request: Request, call_next):
 
     excluded_headers = {"content-encoding", "content-length", "transfer-encoding", "connection"}
     response_headers = {
-        k: v for k, v in resp.headers.items()
+        k: v
+        for k, v in resp.headers.items()
         if k.lower() not in excluded_headers
     }
 
@@ -76,6 +87,21 @@ async def rotear_para_dash(request: Request, call_next):
         status_code=resp.status_code,
         headers=response_headers,
     )
+
+
+_orig_config_init = uvicorn.Config.__init__
+
+
+def _patched_config_init(self, app, *args, **kwargs):
+    if callable(app) and hasattr(app, "middleware"):
+        app.middleware("http")(rotear_para_dash)
+    _orig_config_init(self, app, *args, **kwargs)
+
+
+uvicorn.Config.__init__ = _patched_config_init
+
+with gr.Blocks() as demo:
+    gr.Markdown("Análise de Combustíveis")
 
 
 if __name__ == "__main__":
