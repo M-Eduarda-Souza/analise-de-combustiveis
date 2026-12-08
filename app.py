@@ -1,3 +1,4 @@
+import os
 import socket
 import sys
 import threading
@@ -14,6 +15,7 @@ from fastapi.responses import Response
 ROOT_DIR = Path(__file__).resolve().parent
 APP_SUBDIR = ROOT_DIR / "app"
 
+os.chdir(APP_SUBDIR)
 if str(APP_SUBDIR) not in sys.path:
     sys.path.insert(0, str(APP_SUBDIR))
 
@@ -53,7 +55,7 @@ async def rotear_para_dash(request: Request, call_next):
         caminho.startswith("/gradio_api")
         or caminho.startswith("/startup-events")
         or caminho.startswith("/queue")
-        or caminho in {"/info", "/heartbeat"}
+        or caminho in {"/config", "/info", "/heartbeat", "/theme.css", "/manifest.json"}
     ):
         return await call_next(request)
 
@@ -76,11 +78,13 @@ async def rotear_para_dash(request: Request, call_next):
     )
 
     excluded_headers = {"content-encoding", "content-length", "transfer-encoding", "connection"}
-    response_headers = {
-        k: v
-        for k, v in resp.headers.items()
-        if k.lower() not in excluded_headers
-    }
+    response_headers = {}
+    for k, v in resp.headers.items():
+        if k.lower() in excluded_headers:
+            continue
+        if k.lower() == "location":
+            v = v.replace("http://127.0.0.1:8050", "")
+        response_headers[k] = v
 
     return Response(
         content=resp.content,
